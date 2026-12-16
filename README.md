@@ -12,7 +12,7 @@ This vert.x module can be used to send sms using various sms provders.
 ## Usage
 
 This module registers itself on the vert.x bus and waits for a `Message<JsonObject>`.
-Its address is "entcore.sms" by default, this can be changed by defining the field "sms-address" in the module configuration file.
+Its address is "entcore.sms" by default, this can be changed by defining the field "address" in the module configuration file.
 
 Below is a short description of the json message syntax :
 
@@ -36,15 +36,41 @@ Specific json configuration :
 
 ```
 {
-    "main":"fr.wseduc.smsproxy.sms.Sms",
-    "providers"{
+    "main":"fr.wseduc.smsproxy.Sms",
+    "providers": {
         "OVH": {
             "applicationKey": "",
             "applicationSecret": "",
-            "consumerKey": ""
+            "consumerKey": "",
+            "ovhEndPoint": "eu.api.ovh.com"
         }
     }
 }
 ```
 
 Check the following link for more details on the API : [OVH API](https://eu.api.ovh.com/)
+
+`ovhEndPoint` is optional (default `eu.api.ovh.com`; `ca.api.ovh.com` for OVH North America).
+
+### Sinch
+
+Specific json configuration :
+
+```
+{
+    "main":"fr.wseduc.smsproxy.Sms",
+    "providers": {
+        "Sinch": {
+            "apiToken": "",
+            "baseUrl": "",
+            "servicePlanId": "",
+            "senderId": "",
+            "clientReference": ""
+        }
+    }
+}
+```
+
+SMS are sent to `<baseUrl>/<servicePlanId>/batches`. `clientReference` is optional.
+
+The provider name used in messages (`"provider"` field) and as key of `providers` is the class name without the `SmsProvider` suffix: `OVH` or `Sinch`.
