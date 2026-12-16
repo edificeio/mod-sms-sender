@@ -90,6 +90,7 @@ public class Sms extends BusModBase implements Handler<Message<JsonObject>> {
 				break;
 			case("ping"):
 				sendOK(message);
+				break;
 			default:
 				sendError(message, "invalid.action");
 		}
